@@ -34,6 +34,12 @@ const routes: RouteRecordRaw[] = [
     meta: { title: 'Royalties & Revenus', icon: 'money' },
   },
   {
+    path: '/plan-de-sortie',
+    name: 'plan-de-sortie',
+    component: () => import('@/views/PlanSortieView.vue'),
+    meta: { title: 'Plan de sortie', icon: 'calendar' },
+  },
+  {
     path: '/studio',
     name: 'studio',
     component: () => import('@/views/StudioView.vue'),
