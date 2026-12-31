@@ -309,10 +309,10 @@ const topNav = computed(() => [
   { path: '/tableau-de-bord', title: 'Tableau de bord', icon: 'dashboard', badge: 0 },
   { path: '/concerts', title: 'Concerts', icon: 'concert', badge: upcomingConcerts.value },
   { path: '/sorties', title: 'Sorties', icon: 'release', badge: store.releases.length },
-  { path: '/royalties', title: 'Royalties', icon: 'money', badge: 0, pro: true },
-  /*  Juste après les Sorties : le plan est le prolongement d'une sortie, pas
-   *  une rubrique à part. Le compteur montre ce qui est en retard — c'est la
-   *  seule chose d'un rétroplanning qui mérite qu'on lève les yeux. */
+  /*  Juste après les Sorties, à la place qu'occupait Royalties : le plan est
+   *  le prolongement d'une sortie, pas une rubrique à part. Le compteur montre
+   *  ce qui est en retard — c'est la seule chose d'un rétroplanning qui mérite
+   *  qu'on lève les yeux. */
   {
     path: '/plan-de-sortie',
     title: 'Plan de sortie',

@@ -130,7 +130,6 @@ export function describeBackup(data: AppData): { label: string; count: number }[
     { label: 'contrats', count: data.contracts?.length ?? 0 },
     { label: 'concerts', count: data.concerts?.length ?? 0 },
     { label: 'sorties', count: data.releases?.length ?? 0 },
-    { label: 'relevés de revenus', count: data.royalties?.length ?? 0 },
     { label: "évènements d'agenda", count: data.studio?.length ?? 0 },
     { label: 'contacts', count: data.contacts?.length ?? 0 },
     { label: 'tâches', count: data.tasks?.length ?? 0 },

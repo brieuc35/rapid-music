@@ -38,7 +38,7 @@
     <ol>
       <li>
         <b>toutes vos données</b> : profil d'artiste et photo, label, concerts, sorties,
-        contrats, royalties, agenda, tâches, contacts et notes ;
+        plans de sortie, contrats, agenda, tâches, contacts et notes ;
       </li>
       <li>
         <b>la copie locale</b> conservée par le navigateur de l'appareil que vous utilisez ;

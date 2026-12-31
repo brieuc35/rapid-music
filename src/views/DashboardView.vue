@@ -105,35 +105,82 @@
         </div>
       </div>
 
-      <!-- Revenus par plateforme -->
+      <!--  Prochaine sortie.
+
+            Elle a remplacé « Revenus par plateforme », qui vivait des relevés
+            de distributeur que presque personne ne saisissait : une carte vide
+            sur l'écran le plus regardé de l'application. Celle-ci se remplit
+            toute seule à partir de la date d'une sortie. -->
       <div class="card card--pad">
         <div class="section-head">
-          <span class="section-head__title">Revenus par plateforme</span>
-          <RouterLink v-if="isPro" to="/royalties" class="btn btn--subtle btn--sm">Détails</RouterLink>
+          <span class="section-head__title">Prochaine sortie</span>
+          <RouterLink v-if="isPro" to="/plan-de-sortie" class="btn btn--subtle btn--sm">
+            Détails
+          </RouterLink>
           <RouterLink v-else to="/abonnement" class="btn btn--subtle btn--sm">
             <Icon name="star" /> Pro
           </RouterLink>
         </div>
-        <div class="vstack" style="gap: 14px; margin-top: 6px">
-          <div v-for="p in platformBreakdown" :key="p.platform" class="vstack" style="gap: 6px">
-            <div class="hstack" style="justify-content: space-between; font-size: 13.5px">
-              <span class="hstack" style="gap: 8px">
-                <span class="dot" :style="{ background: p.color }" />
-                <b>{{ p.platform }}</b>
-              </span>
-              <!-- Hors abonnement, le montant n'est pas rendu du tout : un
-                   simple flou laisserait la valeur lisible dans la page. -->
-              <span v-if="isPro" class="mono soft">{{ money(p.amount) }}</span>
-              <span v-else class="mono masked">••• €</span>
-            </div>
-            <div class="bar">
+
+        <template v-if="prochaineSortie">
+          <div
+            class="hstack"
+            style="justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 8px"
+          >
+            <b style="font-size: 15.5px">{{ prochaineSortie.title }}</b>
+            <span class="soft" style="font-size: 13px; white-space: nowrap">
+              dans {{ joursAvantSortie }} j
+            </span>
+          </div>
+          <div class="row__sub">
+            {{ prochaineSortie.type }} · {{ formatDate(prochaineSortie.date) }}
+          </div>
+
+          <!--  L'avancement du plan n'est montré qu'aux abonnés, comme les
+                montants l'étaient avant lui. Le nom et la date de la sortie,
+                eux, restent visibles : ils ne sont pas la contrepartie de
+                l'abonnement, l'artiste les a saisis lui-même. -->
+          <template v-if="isPro && planSortie.total">
+            <div class="bar" style="margin-top: 14px">
               <div
                 class="bar__fill"
-                :style="{ width: p.pct + '%', background: p.color }"
+                :style="{
+                  width: Math.round(planSortie.part * 100) + '%',
+                  background: 'var(--brand-gradient)',
+                }"
               />
             </div>
-          </div>
-        </div>
+            <div
+              class="hstack"
+              style="justify-content: space-between; font-size: 12.5px; margin-top: 7px"
+            >
+              <span class="soft">{{ planSortie.faites }} / {{ planSortie.total }} étapes</span>
+              <span v-if="planSortie.enRetard" style="color: var(--red); font-weight: 600">
+                {{ planSortie.enRetard }} en retard
+              </span>
+            </div>
+            <p v-if="etapeSuivante" class="prochaine">
+              <Icon :name="planSortie.enRetard ? 'bell' : 'spark'" />
+              <span>{{ etapeSuivante.title }}</span>
+            </p>
+          </template>
+
+          <p v-else-if="isPro" class="prochaine">
+            <Icon name="calendar" />
+            <RouterLink to="/plan-de-sortie">Construire le plan de cette sortie</RouterLink>
+          </p>
+          <p v-else class="prochaine">
+            <Icon name="star" />
+            <span>Le plan de sortie et ses échéances sont dans l'offre Pro.</span>
+          </p>
+        </template>
+
+        <EmptyState
+          v-else
+          icon="release"
+          title="Aucune sortie planifiée"
+          text="Ajoutez une date de sortie, et son plan se construira autour d'elle."
+        />
       </div>
     </div>
 
@@ -199,7 +246,6 @@ import Icon from '@/components/Icon.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { store, isPro, openTasks, overdueTasks } from '@/store'
 import {
-  money,
   number,
   compact,
   formatDate,
@@ -208,11 +254,33 @@ import {
   relativeDay,
   daysFromNow,
 } from '@/utils/format'
-import { platformColor } from '@/utils/platforms'
+import { avancement, prochaineEtape, aujourdhui } from '@/utils/plan-sortie'
 
-const periods = computed(() => {
-  const set = Array.from(new Set(store.royalties.map((r) => r.period)))
-  return set
+/*  La prochaine sortie à paraître, s'il y en a une. Celles déjà parues ne sont
+ *  pas candidates : la carte sert à savoir ce qui arrive, pas ce qui est fait. */
+const prochaineSortie = computed(() => {
+  const jour = aujourdhui()
+  return (
+    store.releases
+      .filter((r) => r.date && r.date >= jour)
+      .sort((a, b) => a.date.localeCompare(b.date))[0] ?? null
+  )
+})
+
+const joursAvantSortie = computed(() =>
+  prochaineSortie.value ? Math.max(0, daysFromNow(prochaineSortie.value.date)) : 0,
+)
+
+const planSortie = computed(() => {
+  const r = prochaineSortie.value
+  return r?.steps?.length
+    ? avancement(r.steps, r.date)
+    : { faites: 0, total: 0, enRetard: 0, aVenir: 0, part: 0 }
+})
+
+const etapeSuivante = computed(() => {
+  const r = prochaineSortie.value
+  return r?.steps?.length ? prochaineEtape(r.steps, r.date) : null
 })
 
 const upcomingConcerts = computed(() =>
@@ -234,8 +302,12 @@ const totalTickets = computed(() => upcomingConcerts.value.reduce((s, c) => s + 
 /*  total depuis sa parution, sans historique mois par mois. Un titre de 2025  */
 /*  continue d'être écouté en 2026, mais ses écoutes restent comptées avec     */
 /*  2025. Le libellé de la case dit donc « sorties de 2026 » et non            */
-/*  « streams en 2026 ». Le détail réel, mois par mois, n'existe que dans      */
-/*  l'onglet Royalties, où chaque relevé porte sa période.                     */
+/*  « streams en 2026 ».                                                       */
+/*                                                                            */
+/*  Le détail mois par mois n'existe nulle part dans l'application : il vivait */
+/*  dans l'onglet Royalties, retiré parce qu'il réclamait des relevés de       */
+/*  distributeur que presque personne ne saisissait. Il se lit chez le         */
+/*  distributeur, qui le tient à jour tout seul.                               */
 /* -------------------------------------------------------------------------- */
 
 const anneeEnCours = computed(() => String(new Date().getFullYear()))
@@ -269,19 +341,6 @@ const recentReleases = computed(() =>
     .slice(0, 4),
 )
 
-const platformBreakdown = computed(() => {
-  const p = periods.value[0]
-  const rows = store.royalties.filter((r) => r.period === p)
-  const max = Math.max(1, ...rows.map((r) => r.amount))
-  return rows
-    .sort((a, b) => b.amount - a.amount)
-    .map((r) => ({
-      ...r,
-      color: platformColor(r.platform, r.color),
-      pct: Math.round((r.amount / max) * 100),
-    }))
-})
-
 function concertBadge(status: string): string {
   return status === 'Confirmé'
     ? 'badge--green'
@@ -308,9 +367,27 @@ function coverGradient(hex: string): string {
 .stat--link:active {
   transform: translateY(1px);
 }
-.masked {
-  color: var(--text-muted);
-  letter-spacing: 0.06em;
+/* La ligne de bas de carte « prochaine étape » / « construire le plan ».
+   L'icône porte une taille, sans quoi elle occupe toute la hauteur que la
+   ligne lui laisse — un calendrier de trois centimètres à côté de son texte. */
+.prochaine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 13px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+.prochaine svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--violet-600);
+}
+.prochaine a {
+  color: var(--violet-600);
+  text-decoration: underline;
 }
 
 .datechip {
