@@ -134,6 +134,11 @@ export function withDefaults(saved: Partial<AppData>): AppData {
     // d'une autre artiste, serait pire qu'un onglet vide — l'écran d'accueil de
     // l'onglet explique quoi en faire.
     tasks: saved.tasks ?? [],
+    // Le modèle de plan de sortie est propre à l'artiste, et vide tant qu'il
+    // n'en a pas gardé un : c'est alors celui livré avec l'application qui
+    // sert. Rien à reprendre des données de démonstration — un modèle de plan
+    // n'est pas une donnée, c'est un réglage.
+    releasePlan: saved.releasePlan ?? [],
     // Le réseau est arrivé après coup : les données déjà enregistrées reçoivent
     // le fil de démonstration plutôt qu'un onglet vide.
     // Les comptes se sont enrichis (métier, structure, compétences) : on reprend

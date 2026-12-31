@@ -1,3 +1,7 @@
+import type { ReleaseStep } from '@/utils/plan-sortie'
+
+export type { ReleaseStep }
+
 export type ID = string
 
 export interface Contract {
@@ -39,6 +43,18 @@ export interface Release {
   isrc: string
   featuring: string
   notes: string
+  /**
+   * Le plan de sortie, propre à cette sortie-ci.
+   *
+   * Copié du modèle de l'artiste à la création, puis taillé à sa guise : une
+   * étape ajoutée ou retirée ici ne touche ni les autres sorties ni le modèle.
+   *
+   * Facultatif, et il le restera : les sorties enregistrées avant l'arrivée de
+   * l'onglet n'en ont pas, et le plan n'est créé qu'au moment où on l'ouvre —
+   * fabriquer dix-sept étapes pour un album publié il y a deux ans n'aurait
+   * aucun sens.
+   */
+  steps?: ReleaseStep[]
 }
 
 export interface RoyaltyEntry {
@@ -245,6 +261,16 @@ export interface AppData {
   contracts: Contract[]
   concerts: Concert[]
   releases: Release[]
+  /**
+   * Le modèle de plan de sortie de l'artiste, qui sert à garnir les sorties
+   * suivantes.
+   *
+   * Vide tant qu'il n'a rien enregistré : c'est alors le modèle livré avec
+   * l'application qui sert. Dès qu'il taille un plan à sa mesure et le garde,
+   * c'est le sien qui s'applique — un musicien qui ne fait jamais de clip ne
+   * doit pas retirer la même ligne à chaque sortie.
+   */
+  releasePlan?: ReleaseStep[]
   royalties: RoyaltyEntry[]
   studio: StudioSession[]
   contacts: Contact[]

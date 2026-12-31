@@ -205,6 +205,7 @@ import {
 import { majDisponible, majEnCours, appliquerMaj } from './pwa'
 import { syncState, syncMessage } from './store/sync'
 import { daysFromNow } from './utils/format'
+import { retard as retardEtape } from './utils/plan-sortie'
 
 const route = useRoute()
 
@@ -272,6 +273,18 @@ const upcomingConcerts = computed(
 const upcomingSessions = computed(
   () => store.studio.filter((s) => daysFromNow(s.date) >= 0).length,
 )
+
+/*  Les étapes de plan de sortie dont l'échéance est passée, toutes sorties
+ *  confondues. C'est la seule chose qu'un rétroplanning ait à signaler : ce
+ *  qui vient se lit dans l'onglet, ce qui est en retard doit se voir sans
+ *  l'ouvrir. */
+const etapesEnRetard = computed(() =>
+  store.releases.reduce(
+    (total, r) =>
+      total + (r.steps ?? []).filter((e) => retardEtape(e, r.date) > 0).length,
+    0,
+  ),
+)
 const pendingContracts = computed(
   () => store.contracts.filter((c) => c.status === 'En attente').length,
 )
@@ -297,6 +310,16 @@ const topNav = computed(() => [
   { path: '/concerts', title: 'Concerts', icon: 'concert', badge: upcomingConcerts.value },
   { path: '/sorties', title: 'Sorties', icon: 'release', badge: store.releases.length },
   { path: '/royalties', title: 'Royalties', icon: 'money', badge: 0, pro: true },
+  /*  Juste après les Sorties : le plan est le prolongement d'une sortie, pas
+   *  une rubrique à part. Le compteur montre ce qui est en retard — c'est la
+   *  seule chose d'un rétroplanning qui mérite qu'on lève les yeux. */
+  {
+    path: '/plan-de-sortie',
+    title: 'Plan de sortie',
+    icon: 'calendar',
+    badge: etapesEnRetard.value,
+    pro: true,
+  },
 ])
 
 const bottomNav = computed(() => [
