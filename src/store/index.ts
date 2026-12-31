@@ -5,7 +5,6 @@ import type {
   Contract,
   Concert,
   Release,
-  RoyaltyEntry,
   StudioSession,
   Contact,
   Task,
@@ -864,7 +863,6 @@ type Collections = {
   contracts: Contract
   concerts: Concert
   releases: Release
-  royalties: RoyaltyEntry
   studio: StudioSession
   contacts: Contact
   tasks: Task

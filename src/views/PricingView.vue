@@ -281,8 +281,8 @@ const freeFeatures = [
 
 const proFeatures = [
   'Tout le gratuit, sans limite',
-  'Revenus et royalties : suivi par plateforme et historique',
-  'Import des relevés de distributeur en un fichier',
+  'Plan de sortie : le rétroplanning complet de chaque sortie',
+  'Les échéances qui ne se rattrapent pas, rappelées à temps',
   'Contrats : suivi des statuts, avances et taux',
   'Carnet de contacts sans limite de nombre',
   'Cachets de vos concerts et total à venir',
@@ -301,7 +301,11 @@ const comparison = [
   { label: 'Profil et Label', detail: 'Votre fiche et celle de votre label', free: true },
   { label: 'Concerts — dates', detail: 'Salle, ville, horaires, billetterie', free: true },
   { label: 'Concerts — cachets', detail: 'Montants négociés et total à venir', free: false },
-  { label: 'Royalties & Revenus', detail: 'Suivi, graphiques, import de relevés', free: false },
+  {
+    label: 'Plan de sortie',
+    detail: 'Rétroplanning par sortie, entièrement modifiable',
+    free: false,
+  },
   { label: 'Contrats', detail: 'Statuts, avances, taux artiste', free: false },
 ]
 

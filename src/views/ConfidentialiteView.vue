@@ -35,7 +35,7 @@
     <p>
       Tout le contenu des onglets, tel que vous l'écrivez : profil d'artiste (nom de scène, nom
       réel, style, ville, photo, biographie, coordonnées, liens), informations de label,
-      concerts, sorties, contrats, royalties, agenda, tâches et contacts. S'y ajoute la date de
+      concerts, sorties et leur plan, contrats, agenda, tâches et contacts. S'y ajoute la date de
       votre dernière modification, qui sert à concilier deux appareils utilisés en parallèle.
     </p>
 

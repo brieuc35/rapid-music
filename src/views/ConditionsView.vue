@@ -120,7 +120,7 @@
     <p>
       Le service ne remplace ni un conseil juridique, ni un conseil comptable, ni un mandat
       professionnel. Ce que vous y notez au sujet de vos contrats, de vos cachets ou de vos
-      royalties n'a que la valeur de vos propres notes : ni preuve, ni document contractuel, ni
+      sorties n'a que la valeur de vos propres notes : ni preuve, ni document contractuel, ni
       déclaration fiscale.
     </p>
     <p>

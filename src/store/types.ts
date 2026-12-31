@@ -57,15 +57,6 @@ export interface Release {
   steps?: ReleaseStep[]
 }
 
-export interface RoyaltyEntry {
-  id: ID
-  platform: string
-  period: string // ex "Juin 2026"
-  streams: number
-  amount: number // € nets
-  color: string
-}
-
 export interface StudioSession {
   id: ID
   title: string
@@ -271,7 +262,6 @@ export interface AppData {
    * doit pas retirer la même ligne à chaque sortie.
    */
   releasePlan?: ReleaseStep[]
-  royalties: RoyaltyEntry[]
   studio: StudioSession[]
   contacts: Contact[]
   tasks: Task[]

@@ -27,12 +27,11 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/ReleasesView.vue'),
     meta: { title: 'Sorties', icon: 'release' },
   },
-  {
-    path: '/royalties',
-    name: 'royalties',
-    component: () => import('@/views/RoyaltiesView.vue'),
-    meta: { title: 'Royalties & Revenus', icon: 'money' },
-  },
+  /*  L'onglet Royalties a été remplacé par le plan de sortie. La redirection
+   *  plutôt que rien : l'adresse a circulé — raccourci sur un écran d'accueil,
+   *  page gardée en mémoire par le navigateur — et le fourre-tout de fin de
+   *  fichier aurait renvoyé au tableau de bord sans rien expliquer. */
+  { path: '/royalties', redirect: '/plan-de-sortie' },
   {
     path: '/plan-de-sortie',
     name: 'plan-de-sortie',
